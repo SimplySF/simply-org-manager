@@ -1,6 +1,6 @@
 # Spoke Agent (AGT)
 
-**Package:** `simplysf-agent`  
+**Package:** simply-org-manager-agent (SOMA, proposed)  
 **Default phase:** Phase 0 - Foundation
 
 Installed in every managed org. Exposes the provisioning, inventory and reporting API the Hub calls.

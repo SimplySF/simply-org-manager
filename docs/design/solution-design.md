@@ -2,7 +2,7 @@
 
 > Status: **Draft v0.1** for maintainer refinement. Changes go through pull requests; decisions are recorded as ADRs in [`docs/adr`](../adr).
 
-Simply Org Manager (working name) is a Salesforce-native app installed in one **Hub org**, with a lightweight **Spoke Agent** in each managed org. It gives a multi-org enterprise one place to request access, track releases, launch apps and log cases. It ships as a set of 2GP unlocked packages so customers install only the modules they need.
+Simply Org Manager (app prefix `SOM`) is a Salesforce-native app installed in one **Hub org**, with a lightweight **Spoke Agent** in each managed org. It gives a multi-org enterprise one place to request access, track releases, launch apps and log cases. It ships as a set of 2GP unlocked packages so customers install only the modules they need.
 
 ## Problem
 
@@ -55,17 +55,19 @@ flowchart TD
   CORE -. "REST callouts via Named Credential" .-> AGT
 ```
 
-| Package | Installs in | Depends on | Owns |
-| --- | --- | --- | --- |
-| `simplysf-core` | Hub and spokes | - | Org registry, Application, connections, message contract, service registry, audit log, base permission sets |
-| `simplysf-agent` | Spokes | Core | Provisioning and inventory REST API, deployment reporting, utility-bar LWC |
-| `simplysf-launchpad` | Hub | Core | Tiles, landing page, preferences, banners |
-| `simplysf-access` | Hub | Core | Catalog, requests, approvals, grants, recertification |
-| `simplysf-cases` | Hub | Core | Case record types, intake, routing, Org/Application fields on Case |
-| `simplysf-vcs-core` | Hub | Core | Provider interface, DTOs, repositories, links, webhook inbox |
-| `simplysf-vcs-github` | Hub | VCS Core | GitHub App auth and API adapter |
-| `simplysf-vcs-gitlab` | Hub | VCS Core | GitLab token/OAuth auth and API adapter |
-| `simplysf-release` | Hub | Core, VCS Core | Pipelines, releases, work items, deployments, gates; Release fields on Case and `Vcs_Link__c` |
+| Package | Prefix | Installs in | Depends on | Owns |
+| --- | --- | --- | --- | --- |
+| `simply-org-manager-common` | `SOMC` | Hub and spokes | - | Org registry, Application, connections, message contract, service registry, audit log, base permission sets |
+| `simply-org-manager-agent` (proposed) | `SOMA` | Spokes | Common | Provisioning and inventory REST API, deployment reporting, utility-bar LWC |
+| `simply-org-manager-lp` (proposed) | `SOMLP` | Hub | Common | Launchpad: tiles, landing page, preferences, banners |
+| `simply-org-manager-uar` | `SOMUAR` | Hub | Common | User access requests: catalog, requests, approvals, grants, recertification |
+| `simply-org-manager-cm` (proposed) | `SOMCM` | Hub | Common | Case management: record types, intake, routing, Org/Application fields on Case |
+| `simply-org-manager-vcs` (proposed) | `SOMVCS` | Hub | Common | Provider interface, DTOs, repositories, links, webhook inbox |
+| `simply-org-manager-vcs-github` (proposed) | `SOMGH` | Hub | VCS | GitHub App auth and API adapter |
+| `simply-org-manager-vcs-gitlab` (proposed) | `SOMGL` | Hub | VCS | GitLab token/OAuth auth and API adapter |
+| `simply-org-manager-rm` | `SOMRM` | Hub | Common, VCS | Release management: pipelines, releases, work items, deployments, gates; Release fields on Case and `Vcs_Link__c` |
+
+Naming follows [ADR 0004](../adr/0004-product-and-package-naming.md): `simply-org-manager-<module>` with prefix `SOM<module>`. "Core" in this document means the Common package.
 
 Modules that need each other without a hard dependency (Launchpad's "Request access" button calling Access; Cases feeding Release gates) call through interfaces registered in Core's service registry, so each module still installs on its own.
 
@@ -139,7 +141,7 @@ Release Management talks to GitHub and GitLab only through one Apex interface, s
 1. A developer branches as `feature/WI-1234-short-name` and opens a PR/MR titled with `WI-1234`.
 2. The webhook links the PR to work item WI-1234 and, through it, to its release.
 3. CI deploys to the QA org and pushes the result; the Hub creates a Deployment record for that org.
-4. The Hub evaluates the next stage's gate and posts a commit status (`simplysf/release-gate`) back to the PR/MR.
+4. The Hub evaluates the next stage's gate and posts a commit status (`som/release-gate`) back to the PR/MR.
 5. The production pipeline calls the gate API before deploying and stops if the gate is red.
 
 **Limits and resilience**
@@ -172,6 +174,8 @@ Shared reference objects (Org, Application) live in Core so every module can poi
 | `Vcs_Link__c` | VCS | A PR/MR, commit, branch or tag | Type, external ID, URL, state; `Work_Item__c` and `Release__c` lookups added by Release |
 | `Vcs_Event__c` | VCS | Inbound event inbox for replay and debugging | Provider delivery ID (unique), type, status, processed date |
 | `Case` (standard) | Cases + others | Support intake | Record types; `Org__c`, `Application__c` (Cases); `Release__c`, `Deployment__c` (Release); `Access_Request__c` (Access) |
+
+Object names above omit the package prefix; in metadata each carries its owning package's prefix, for example `SOMC_Managed_Org__c` and `SOMUAR_Access_Request__c` ([ADR 0004](../adr/0004-product-and-package-naming.md)).
 
 In spoke orgs the Agent stores almost nothing: it reads and writes standard User, PermissionSetAssignment and GroupMember records and keeps a small request log for idempotency.
 

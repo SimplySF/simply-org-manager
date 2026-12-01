@@ -1,6 +1,6 @@
 # VCS Integration (VCS)
 
-**Package:** `simplysf-vcs-core / -github / -gitlab`  
+**Package:** simply-org-manager-vcs (SOMVCS), -vcs-github (SOMGH), -vcs-gitlab (SOMGL); all proposed  
 **Default phase:** Phase 3 - Release
 
 Provider-neutral integration with GitHub and GitLab.

@@ -1,6 +1,6 @@
 # Case Management (CAS)
 
-**Package:** `simplysf-cases`  
+**Package:** simply-org-manager-cm (SOMCM, proposed)  
 **Default phase:** Phase 1 - Launchpad + Cases
 
 Salesforce Case as the single intake for application, release and access issues.

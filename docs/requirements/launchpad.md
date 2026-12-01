@@ -1,6 +1,6 @@
 # Launchpad (LPD)
 
-**Package:** `simplysf-launchpad`  
+**Package:** simply-org-manager-lp (SOMLP, proposed)  
 **Default phase:** Phase 1 - Launchpad + Cases
 
 Central landing page with app launch tiles across all orgs.
