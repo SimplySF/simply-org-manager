@@ -1,6 +1,6 @@
 # Core (CORE)
 
-**Package:** `simplysf-core`  
+**Package:** simply-org-manager-common (SOMC)  
 **Default phase:** Phase 0 - Foundation
 
 Shared foundation installed in the Hub and every spoke: org registry, connections, message contract, service registry, audit log.
