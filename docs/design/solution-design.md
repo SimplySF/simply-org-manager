@@ -175,6 +175,8 @@ Shared reference objects (Org, Application) live in Core so every module can poi
 | `Vcs_Event__c` | VCS | Inbound event inbox for replay and debugging | Provider delivery ID (unique), type, status, processed date |
 | `Case` (standard) | Cases + others | Support intake | Record types; `Org__c`, `Application__c` (Cases); `Release__c`, `Deployment__c` (Release); `Access_Request__c` (Access) |
 
+Object names above omit the package prefix; in metadata each carries its owning package's prefix, for example `SOMC_Managed_Org__c` and `SOMUAR_Access_Request__c` ([ADR 0004](../adr/0004-product-and-package-naming.md)).
+
 In spoke orgs the Agent stores almost nothing: it reads and writes standard User, PermissionSetAssignment and GroupMember records and keeps a small request log for idempotency.
 
 ## Phasing

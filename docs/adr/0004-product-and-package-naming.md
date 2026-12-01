@@ -32,4 +32,10 @@ Proposed names become decided when the package is created; changing one before t
 ## Consequences
 
 - Requirement IDs (`CORE-`, `ACC-`, `REL-`, ...) stay as they are; IDs are never renumbered.
-- Whether the per-package prefixes are also **namespaces** is decided in #73. If each package gets its own namespace, any Apex called across packages must be `global` (`@NamespaceAccessible` only works within one namespace), which affects the Common service registry design.
+- Package prefixes are **naming prefixes, not namespaces**. They are applied to component API names so each component's owning package is obvious and names do not clash in subscriber orgs, for example:
+    - Apex: `SOMC_OrgRegistryService`, `SOMUAR_ProvisioningQueueable`
+    - Objects and fields: `SOMC_Managed_Org__c`, `SOMRM_Release__c`, `SOMRM_Release__c` lookup on `Case`
+    - LWC: `somcOrgPicker`, `somrmEnvironmentMatrix` (LWC names must start lowercase)
+    - Permission sets: `SOMUAR_Approver`
+- Object names in the [solution design](../design/solution-design.md#data-model) are shown without prefixes for readability; the owning package's prefix applies.
+- Whether the packages share one namespace or use none is still open in #73. Because the prefixes are not per-package namespaces, Apex calls between packages are not forced to be `global`.
