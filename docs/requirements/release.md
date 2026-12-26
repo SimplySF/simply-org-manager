@@ -1,6 +1,6 @@
 # Release Management (REL)
 
-**Package:** `simplysf-release`  
+**Package:** simply-org-manager-rm (SOMRM)  
 **Default phase:** Phase 3 - Release
 
 Centralized release tracking: pipelines, work items, deployments, gates and the environment matrix.

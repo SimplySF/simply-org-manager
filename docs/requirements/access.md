@@ -1,6 +1,6 @@
 # Access Requests (ACC)
 
-**Package:** `simplysf-access`  
+**Package:** simply-org-manager-uar (SOMUAR)  
 **Default phase:** Phase 2 - Access
 
 Centralized request, approval, provisioning and review of user access across orgs.
